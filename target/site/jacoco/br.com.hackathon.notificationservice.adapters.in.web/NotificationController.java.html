@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NotificationController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">notification-service</a> &gt; <a href="index.source.html" class="el_package">br.com.hackathon.notificationservice.adapters.in.web</a> &gt; <span class="el_source">NotificationController.java</span></div><h1>NotificationController.java</h1><pre class="source lang-java linenums">package br.com.hackathon.notificationservice.adapters.in.web;
+
+import br.com.hackathon.notificationservice.adapters.in.web.dto.ManualNotificationRequest;
+import br.com.hackathon.notificationservice.adapters.in.web.response.ApiResponse;
+import br.com.hackathon.notificationservice.application.port.in.ListHistoryUseCase;
+import br.com.hackathon.notificationservice.application.port.in.SendManualNotificationUseCase;
+import br.com.hackathon.notificationservice.domain.Notification;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/v1/notifications&quot;)
+@RequiredArgsConstructor
+@Tag(name = &quot;Notifications&quot;, description = &quot;Envio manual e histórico&quot;)
+public class NotificationController {
+
+    private final SendManualNotificationUseCase manualUC;
+    private final ListHistoryUseCase historyUC;
+
+    @Operation(summary = &quot;Enviar notificação manual&quot;)
+    @PostMapping(&quot;/send&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;Void&gt;&gt; send(@Valid @RequestBody ManualNotificationRequest req) {
+<span class="fc" id="L29">        manualUC.send(req.cpf(), req.type(), req.title(), req.message(), req.channel());</span>
+<span class="fc" id="L30">        return ResponseEntity.ok(new ApiResponse&lt;&gt;(&quot;Enviado&quot;, null));</span>
+    }
+
+    @Operation(summary = &quot;Histórico por CPF&quot;)
+    @GetMapping(&quot;/history/{cpf}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;List&lt;Notification&gt;&gt;&gt; history(@PathVariable String cpf) {
+<span class="fc" id="L36">        return ResponseEntity.ok(new ApiResponse&lt;&gt;(&quot;OK&quot;, historyUC.listByCpf(cpf)));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

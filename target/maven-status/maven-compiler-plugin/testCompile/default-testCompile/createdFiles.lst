@@ -1,0 +1,11 @@
+br\com\hackathon\notificationservice\adapters\in\messaging\QueueUpdatedListenerTest.class
+br\com\hackathon\notificationservice\adapters\out\directory\StaticUserDirectoryTest.class
+br\com\hackathon\notificationservice\config\OpenApiConfigTest.class
+br\com\hackathon\notificationservice\adapters\out\sender\PushSenderTest.class
+br\com\hackathon\notificationservice\adapters\in\web\NotificationControllerTest.class
+br\com\hackathon\notificationservice\adapters\out\persistence\NotificationPersistenceAdapterTest.class
+br\com\hackathon\notificationservice\adapters\out\messaging\RabbitMQConfigTest.class
+br\com\hackathon\notificationservice\application\usecase\ListHistoryUseCaseImplTest.class
+br\com\hackathon\notificationservice\application\usecase\SendQueueUpdateUseCaseImplTest.class
+br\com\hackathon\notificationservice\adapters\out\sender\SmsSenderTest.class
+br\com\hackathon\notificationservice\application\usecase\SendManualNotificationUseCaseImplTest.class
